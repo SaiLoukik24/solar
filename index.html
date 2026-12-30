@@ -43,6 +43,7 @@ select,textarea{font:inherit;color:var(--tx);background:#282B4C;border:1px solid
 </style></head><body><div id="intro" aria-label="Rise"><div class="sun"></div><div class="logo"><b style="animation-delay:0.5s">R</b><b style="animation-delay:0.62s">I</b><b style="animation-delay:0.74s">S</b><b style="animation-delay:0.86s">E</b></div></div><main id="app"></main><div id="pop"></div><div id="toast" role="status"></div><nav id="nav"></nav>
 <script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const app=document.getElementById('app'),nav=document.getElementById('nav'),pop=document.getElementById('pop');
 const KEY='ros',iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dt=k=>new Date(k+'T12:00'),add=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return iso(d)},sun=k=>add(k,-dt(k).getDay()),TD=()=>iso(new Date());
 const fmt=(k,o={day:'numeric',month:'short'})=>dt(k).toLocaleDateString('en-GB',o),esc=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -155,7 +156,12 @@ function authNotice(message){const el=document.getElementById('auth-note');if(el
 function renderAuth(message=''){
   nav.hidden=true;nav.innerHTML='';
   const configMessage=supaReady?'Sign in to sync your Rise progress across devices.':'Supabase connection is not configured yet. Add your Project URL and publishable key in config.js, then upload the files to GitHub.';
-  app.innerHTML=`<section class="auth-wrap c in"><div class="logo" style="font-size:30px;letter-spacing:6px;margin:0 0 14px">RISE</div><h1>${supaReady?(authMode==='signin'?'Welcome back':'Create your account'):'Connect Rise to Supabase'}</h1><p class="muted">${configMessage}</p>${supaReady?`<label class="m">Email<input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com"></label><label class="m">Password<input id="auth-password" type="password" autocomplete="${authMode==='signin'?'current-password':'new-password'}" minlength="6" placeholder="At least 6 characters"></label><div class="auth-actions"><button class="on" data-a="auth-submit">${authMode==='signin'?'Sign in':'Create account'}</button><button data-a="auth-mode">${authMode==='signin'?'Create account':'I have an account'}</button></div>`:''}<div id="auth-note" class="auth-note" role="status">${esc(message)}</div></section>`;
+  app.innerHTML=`<section class="auth-wrap c in"><div class="logo" style="font-size:30px;letter-spacing:6px;margin:0 0 14px">RISE</div><h1>${supaReady?(authMode==='signin'?'Welcome back':'Create your account'):'Connect Rise to Supabase'}</h1><p class="muted">${configMessage}</p>${supaReady?`<label class="m">Email<input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com"></label><label class="m">Password<input id="auth-password" type="password" autocomplete="${authMode==='signin'?'current-password':'new-password'}" minlength="6" placeholder="At least 6 characters"></label><div class="auth-actions"><button type="button" class="on" id="rise-auth-submit" data-a="auth-submit">${authMode==='signin'?'Sign in':'Create account'}</button><button type="button" id="rise-auth-mode" data-a="auth-mode">${authMode==='signin'?'Create account':'I have an account'}</button></div>`:''}<div id="auth-note" class="auth-note" role="status">${esc(message)}</div></section>`;
+  // Bind directly as well as through the app's delegated controls, so Safari reliably handles auth taps.
+  const submit=document.getElementById('rise-auth-submit');
+  const mode=document.getElementById('rise-auth-mode');
+  if(submit)submit.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();handleAuth()});
+  if(mode)mode.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();authMode=authMode==='signin'?'signup':'signin';renderAuth()});
 }
 function mergeState(data){const base=structuredClone(DEF);if(data&&typeof data==='object'&&!Array.isArray(data))Object.assign(base,data);return base}
 async function syncNow(){
@@ -260,6 +266,7 @@ if(a==='imp'){try{const o=JSON.parse(bk.value);if(!o.days||!o.shop||!o.spent)thr
 save();render()});
 document.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;const p=f.split('.'),last=p.pop(),o=p.reduce((o,k)=>o[k],S);o[last]=e.target.type==='number'?Math.max(0,+e.target.value):e.target.value;if(f==='name'&&!S.name.trim())S.name='Scholar';save()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))return;const r=document.createElement('i');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);setTimeout(()=>r.remove(),500)});
+window.addEventListener('unhandledrejection',e=>{console.error('Rise unhandled error:',e.reason);if(!currentUser)authNotice(e.reason?.message||'Something went wrong. Please refresh and try again.')});
 bootAuth();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
