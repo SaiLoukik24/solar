@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0F1020"><link rel="apple-touch-icon" href="icon-192.png"><title>Solar</title>
-<meta name="claude:search" content="Solar, a game-style habit and study tracker. Log study, steps, workouts and food habits to earn XP and coins, level up to 100, beat weekly bosses, unlock awards and redeem rewards. Dark fantasy RPG look.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0F1020"><link rel="apple-touch-icon" href="icon-192.png"><title>Rise</title>
+<meta name="claude:search" content="Rise, a game-style habit and study tracker. Log study, steps, workouts and food habits to earn XP and coins, level up to 100, beat weekly bosses, unlock awards and redeem rewards. Dark fantasy RPG look.">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0F1020;--card:#1B1D35;--line:#31345A;--p:#7C5CFF;--xp:#35D0E0;--gold:#FFC857;--ok:#4ADE80;--boss:#FF5C6C;--tx:#F4F4FF;--mu:#A7A9C9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -38,7 +38,10 @@ select,textarea{font:inherit;color:var(--tx);background:#282B4C;border:1px solid
 #toast div{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:12px;margin-bottom:8px;box-shadow:0 0 24px #ffc85766;animation:drop .5s ease,out .5s 4s forwards}@keyframes drop{from{transform:translateY(-120%) scale(.8);opacity:0}}
 .conf{position:fixed;top:-10px;width:8px;height:12px;z-index:34;pointer-events:none;animation:fall 1.8s ease-in forwards}@keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:.2}}
 @media(prefers-reduced-motion:reduce){.conf{display:none}#toast div{animation:out .5s 4s forwards!important;animation-delay:4s!important}}
-</style></head><body><div id="intro" aria-label="Solar"><div class="sun"></div><div class="logo"><b style="animation-delay:0.5s">S</b><b style="animation-delay:0.62s">O</b><b style="animation-delay:0.74s">L</b><b style="animation-delay:0.86s">A</b><b style="animation-delay:0.98s">R</b></div></div><main id="app"></main><div id="pop"></div><div id="toast" role="status"></div><nav id="nav"></nav>
+
+.auth-wrap{max-width:420px;margin:12vh auto 0}.auth-wrap h1{margin-bottom:8px}.auth-wrap .muted{color:var(--mu);font-size:13px}.auth-wrap .auth-actions{display:flex;gap:8px;margin-top:12px}.auth-wrap .auth-actions button{flex:1}.auth-note{min-height:20px;color:var(--gold);font-size:13px;margin-top:10px}.accountbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px;padding:9px 11px;background:#17192d;border:1px solid var(--line);border-radius:10px;font-size:12px}.accountbar span{min-width:0;overflow-wrap:anywhere}.accountbar button{min-height:32px;padding:3px 9px;font-size:12px}.cloud-good{color:var(--ok)}.cloud-wait{color:var(--gold)}
+</style></head><body><div id="intro" aria-label="Rise"><div class="sun"></div><div class="logo"><b style="animation-delay:0.5s">R</b><b style="animation-delay:0.62s">I</b><b style="animation-delay:0.74s">S</b><b style="animation-delay:0.86s">E</b></div></div><main id="app"></main><div id="pop"></div><div id="toast" role="status"></div><nav id="nav"></nav>
+<script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const KEY='ros',iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dt=k=>new Date(k+'T12:00'),add=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return iso(d)},sun=k=>add(k,-dt(k).getDay()),TD=()=>iso(new Date());
@@ -53,7 +56,7 @@ bosses:[boss('Lazy Goblin','👺',15,30000,5,5,100,200),boss('Captain Excuse','�
 dragon:{n:'Dragon',e:'🐉',hours:100,steps:200000,sugar:25,junk:25,workout:16,coins:1000,xp:3000},
 aw:[aw('Steps','steps','10000 First Journey,25000 Trail Walker,50000 Step Soldier,100000 Road Wanderer,200000 Path Explorer,500000 Half-Million Hero,1000000 World Walker,3000000 Lord of the Journey'),aw('Workouts','workout','1 Engine Ignited,5 Rookie Trainer,10 Momentum Builder,20 Fitness Recruit,30 Iron Disciple,50 Consistency Beast,100 Spartan,300 Fitness Immortal'),aw('Study hours','hours','10 Book Opener,25 Note Maker,50 Knowledge Seed,100 Scholar Recruit,300 Wisdom Seeker,500 Focus Master,1000 Grand Scholar,1500 The Unbreakable Scholar'),aw('No sugar','sugar','3 Sugar Assassin,7 Candy Crusher,14 Sweetness Slayer,30 Sugar Warrior,90 Sweet Escape Artist,180 Dragon of Discipline,365 Sugarless King'),aw('No junk','junk','3 Three days,7 One week,14 Two weeks,30 One month,90 Three months,365 One year')],
 recs:[rec('Step records','🚶 Most steps in one day','day','steps'),rec('Step records','🚶 Most steps in one week','week','steps'),rec('Step records','🚶 Most steps in one month','month','steps'),rec('Step records','📈 Highest monthly daily average','avg','steps'),...[['100k',1e5],['500k',5e5],['1 million',1e6]].map(([n,a])=>rec('Step records','⚡ Fastest '+n+' steps','fast','steps',a)),rec('Step records','🔥 Longest 10k-step streak','streak','steps',1e4),rec('Step records','🔥 Most days in a row above 8k','streak','steps',8001),rec('Fitness records','💪 Most workouts in one week','week','workout'),rec('Fitness records','💪 Most workouts in one month','month','workout'),rec('Fitness records','⚡ Fastest 25 workouts','fast','workout',25),rec('Fitness records','⚡ Fastest 50 workouts','fast','workout',50),rec('Fitness records','🔥 Longest workout streak','streak','workout',1),rec('XP records','⚡ Most XP in one day','day','xp'),rec('XP records','⚡ Most XP in one week','week','xp'),rec('XP records','⚡ Most XP in one month','month','xp')]};
-let S=structuredClone(DEF),load={};try{load=JSON.parse(localStorage.getItem(KEY))||{};Object.assign(S,load)}catch(e){}
+let S=structuredClone(DEF);
 const T={2:'The Beginning',3:'Spark Ignited',5:'Explorer',7:'Goal Chaser',10:'Archer',12:'Rising Star',16:'Habit Machine',20:'Streak Keeper',25:'Academic Warrior',30:'Thinker',40:'Elite Warrior',50:'Master',60:'Discipline General',70:'Grand Champion',80:'Living Legend',90:'Transcendent One',97:'Dragon Slayer',100:'The Legend'};
 const RW=[50,100,150,200,250,300,400,500,600,700,800,1000],at=l=>Math.round(200000*Math.pow((l-1)/99,1.5));
 let tab='Home',day=TD(),anim='in',moved='',open=0,sec='Tasks',qv='Kill';
@@ -141,14 +144,95 @@ s.kills.forEach(k=>{const b=k.i==='d'?S.dragon:S.bosses[k.i];f.push(['kill:'+k.w
 const first=!S.seen,seen=new Set(S.seen||[]),fresh=f.filter(x=>!seen.has(x[0]));if(!first&&!fresh.length)return;
 S.seen=[...seen,...fresh.map(x=>x[0])];save();if(first)return;
 queue.push(...fresh.slice(0,5).map(x=>x[1]));if(fresh.length>5)queue.push(`🎉 <b>${fresh.length-5} more unlocked</b>`);if(!busy)next()}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const SUPA_CFG=window.RISE_SUPABASE_CONFIG||{};
+const SUPA_URL=String(SUPA_CFG.url||'').trim();
+const SUPA_KEY=String(SUPA_CFG.publishableKey||'').trim();
+const supaReady=!!(SUPA_URL.startsWith('https://')&&SUPA_KEY.startsWith('sb_publishable_')&&window.supabase&&window.supabase.createClient);
+const sb=supaReady?window.supabase.createClient(SUPA_URL,SUPA_KEY):null;
+let currentUser=null,cloudReady=false,cloudTimer=null,authMode='signin',cloudStatus='Not connected',authBusy=false;
+const userKey=id=>'rise:data:'+id;
+function authNotice(message){const el=document.getElementById('auth-note');if(el)el.textContent=message}
+function renderAuth(message=''){
+  nav.hidden=true;nav.innerHTML='';
+  const configMessage=supaReady?'Sign in to sync your Rise progress across devices.':'Supabase connection is not configured yet. Add your Project URL and publishable key in config.js, then upload the files to GitHub.';
+  app.innerHTML=`<section class="auth-wrap c in"><div class="logo" style="font-size:30px;letter-spacing:6px;margin:0 0 14px">RISE</div><h1>${supaReady?(authMode==='signin'?'Welcome back':'Create your account'):'Connect Rise to Supabase'}</h1><p class="muted">${configMessage}</p>${supaReady?`<label class="m">Email<input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com"></label><label class="m">Password<input id="auth-password" type="password" autocomplete="${authMode==='signin'?'current-password':'new-password'}" minlength="6" placeholder="At least 6 characters"></label><div class="auth-actions"><button class="on" data-a="auth-submit">${authMode==='signin'?'Sign in':'Create account'}</button><button data-a="auth-mode">${authMode==='signin'?'Create account':'I have an account'}</button></div>`:''}<div id="auth-note" class="auth-note" role="status">${esc(message)}</div></section>`;
+}
+function mergeState(data){const base=structuredClone(DEF);if(data&&typeof data==='object'&&!Array.isArray(data))Object.assign(base,data);return base}
+async function syncNow(){
+  if(!sb||!currentUser||!cloudReady)return;
+  const uid=currentUser.id, snapshot=JSON.parse(JSON.stringify(S));
+  cloudStatus='Saving…';updateCloudBadge();
+  const {error}=await sb.from('rise_user_data').upsert({user_id:uid,data:snapshot,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(error){cloudStatus='Cloud save failed';updateCloudBadge();console.error('Rise cloud save:',error.message);return}
+  try{localStorage.setItem(userKey(uid),JSON.stringify(snapshot))}catch(e){}
+  cloudStatus='Synced';updateCloudBadge();
+}
+function scheduleCloudSave(){if(!currentUser||!cloudReady)return;cloudStatus='Changes pending…';updateCloudBadge();clearTimeout(cloudTimer);cloudTimer=setTimeout(syncNow,900)}
+function updateCloudBadge(){const el=document.getElementById('cloud-status');if(el){el.textContent=cloudStatus;el.className=cloudStatus==='Synced'?'cloud-good':'cloud-wait'}}
+async function openUser(user){
+  currentUser=user;cloudReady=false;cloudStatus='Loading cloud data…';
+  try{
+    const {data:row,error}=await sb.from('rise_user_data').select('data').eq('user_id',user.id).maybeSingle();
+    if(error)throw error;
+    if(row&&row.data){S=mergeState(row.data);try{localStorage.setItem(userKey(user.id),JSON.stringify(S))}catch(e){}}
+    else{
+      let local=null;
+      try{const cached=localStorage.getItem(userKey(user.id));if(cached)local=JSON.parse(cached)}catch(e){}
+      // One-time migration of the old device-only save to the first signed-in account.
+      const migrated=localStorage.getItem('rise:legacy-migrated');
+      if(!local&&!migrated){try{const legacy=JSON.parse(localStorage.getItem(KEY)||'null');if(legacy&&legacy.days&&legacy.name){local=legacy;localStorage.setItem('rise:legacy-migrated',user.id)}}catch(e){}}
+      S=mergeState(local||{});
+      const {error:writeError}=await sb.from('rise_user_data').upsert({user_id:user.id,data:S,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+      if(writeError)throw writeError;
+      try{localStorage.setItem(userKey(user.id),JSON.stringify(S))}catch(e){}
+    }
+    cloudReady=true;cloudStatus='Synced';render();
+  }catch(err){
+    console.error('Rise cloud load:',err.message);
+    cloudReady=false;cloudStatus='Cloud unavailable';
+    renderAuth('Could not load your cloud data. Check that the SQL setup was run and try refreshing. '+err.message);
+  }
+}
+async function handleAuth(){
+  if(!supaReady){renderAuth();return}
+  const email=(document.getElementById('auth-email')?.value||'').trim();
+  const password=document.getElementById('auth-password')?.value||'';
+  if(!email||!password){authNotice('Enter your email and password.');return}
+  if(password.length<6){authNotice('Password must be at least 6 characters.');return}
+  if(authBusy)return;authBusy=true;authNotice('Please wait…');
+  try{
+    const result=authMode==='signin'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});
+    if(result.error)throw result.error;
+    if(authMode==='signup'&&!result.data.session){authNotice('Account created. Check your email to confirm, then return here and sign in.');return}
+    if(result.data.user)await openUser(result.data.user);
+  }catch(err){authNotice(err.message||'Authentication failed.')}finally{authBusy=false}
+}
+async function signOut(){if(sb)await sb.auth.signOut();clearTimeout(cloudTimer);currentUser=null;cloudReady=false;S=structuredClone(DEF);authMode='signin';renderAuth('You have signed out.')}
+async function bootAuth(){
+  if(!supaReady){renderAuth();return}
+  const {data,error}=await sb.auth.getSession();
+  if(error){renderAuth(error.message);return}
+  if(data.session?.user){await openUser(data.session.user);return}
+  renderAuth();
+  sb.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_IN'&&session?.user&&!currentUser){setTimeout(()=>openUser(session.user),0)}
+    if(event==='SIGNED_OUT'&&currentUser){currentUser=null;cloudReady=false;S=structuredClone(DEF);renderAuth()}
+  });
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')syncNow()});
+window.addEventListener('online',()=>{if(currentUser&&cloudReady)syncNow()});
+const save=()=>{try{if(currentUser)localStorage.setItem(userKey(currentUser.id),JSON.stringify(S));else localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}scheduleCloudSave()};
 function render(){
-if(!S.name){nav.hidden=true;app.innerHTML='<div class="c in" style="margin-top:30vh"><h1>Welcome to Solar</h1><input id="nm" maxlength="24" placeholder="Your name" aria-label="Your name"><p><button class="on" data-a="name">Start</button></p></div>';return}
-nav.hidden=false;const s=calc(),y=scrollY;app.innerHTML=({Home:home,Quests:quests,Awards:awards,Shop:shop,Profile:profile,Settings:settings})[tab](s);app.className=anim;anim='';moved='';scrollTo(0,y);
+if(!currentUser){renderAuth();return}
+if(!S.name){nav.hidden=true;app.innerHTML='<div class="c in" style="margin-top:30vh"><h1>Welcome to Rise</h1><input id="nm" maxlength="24" placeholder="Your name" aria-label="Your name"><p><button class="on" data-a="name">Start</button></p></div>';return}
+nav.hidden=false;const s=calc(),y=scrollY;app.innerHTML=`<div class="accountbar"><span>👤 ${esc(currentUser.email||'Rise account')} · <b id="cloud-status" class="cloud-good">${esc(cloudStatus)}</b></span><button data-a="signout">Sign out</button></div>`+({Home:home,Quests:quests,Awards:awards,Shop:shop,Profile:profile,Settings:settings})[tab](s);app.className=anim;anim='';moved='';scrollTo(0,y);
 celebrate(s);
 nav.innerHTML=['Home','Quests','Awards','Shop','Profile'].map(t=>btn('tab',t,t,t===tab)).join('')}
 const show=h=>pop.innerHTML=h?`<div class="c">${h}<p><button data-a="close">Close</button></p></div>`:'';
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k}=b.dataset;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k}=b.dataset;
+if(a==='auth-mode'){authMode=authMode==='signin'?'signup':'signin';renderAuth();return}
+if(a==='auth-submit'){await handleAuth();return}
+if(a==='signout'){await signOut();return}
 if(a==='close'){show('');return}
 if(a==='mon'){const s=calc(),i=k==='d'?k:+k,m=i==='d'?S.dragon:S.bosses[i],now=i==='d'?group(x=>x.slice(0,7))[TD().slice(0,7)]:group(sun)[sun(TD())],ks=s.kills.filter(x=>x.i===i&&x.d.startsWith(year()));
 show(`<h1>${m.e} ${esc(m.n)}</h1>${needs(m,now||[]).map(r=>`<div class="r"><span>${r[0]}</span><span>${r[1]} / ${r[2]}</span></div>${bar(100*r[1]/r[2])}`).join('')}<p class="gold">Reward: ${m.coins} coins, ${m.xp} XP</p><b>Killed ${ks.length} times in ${year()}</b>${ks.map(x=>`<div class="m">${i==='d'?fmt(x.d,{month:'long'}):'Week of '+fmt(x.w)}</div>`).join('')}`);return}
@@ -176,7 +260,7 @@ if(a==='imp'){try{const o=JSON.parse(bk.value);if(!o.days||!o.shop||!o.spent)thr
 save();render()});
 document.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;const p=f.split('.'),last=p.pop(),o=p.reduce((o,k)=>o[k],S);o[last]=e.target.type==='number'?Math.max(0,+e.target.value):e.target.value;if(f==='name'&&!S.name.trim())S.name='Scholar';save()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))return;const r=document.createElement('i');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);setTimeout(()=>r.remove(),500)});
-render();
+bootAuth();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 </script></body></html>
