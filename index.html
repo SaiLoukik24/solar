@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0F1020"><link rel="apple-touch-icon" href="icon-192.png"><title>Solar</title>
+<meta name="claude:search" content="Solar, a game-style habit and study tracker. Log study, steps, workouts and food habits to earn XP and coins, level up to 100, beat weekly bosses, unlock awards and redeem rewards. Dark fantasy RPG look.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F1020;--card:#1B1D35;--line:#31345A;--p:#7C5CFF;--xp:#35D0E0;--gold:#FFC857;--ok:#4ADE80;--boss:#FF5C6C;--tx:#F4F4FF;--mu:#A7A9C9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 Inter,system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px 16px 90px}h1,h2{font-family:Cinzel,Georgia,serif;margin:0}h1{font-size:24px}h2{font-size:18px;margin:20px 0 8px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px}.m{color:var(--mu);font-size:13px}
+.bar{height:10px;background:#0b0c18;border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--xp);transition:width .4s}
+button,input{font:inherit;color:var(--tx);background:#282B4C;border:1px solid var(--line);border-radius:10px;min-height:42px;padding:6px 14px}
+button{cursor:pointer}button:disabled{opacity:.4}.on{background:var(--p);border-color:var(--p)}
+input{width:100%;margin-top:6px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;padding:4px;font-size:13px}nav .on{background:var(--p)}
+.g{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.g span{aspect-ratio:1;display:grid;place-items:center;font-size:10px;border-radius:5px;background:#282B4C}.g .on{background:var(--p)}
+.gold{color:var(--gold)}
+button{transition:transform .12s,background .25s,box-shadow .25s}button:active{transform:scale(.9);box-shadow:0 0 16px var(--p)}
+.rip{position:fixed;width:12px;height:12px;margin:-6px;border-radius:50%;border:2px solid var(--xp);pointer-events:none;z-index:30;animation:rip .5s forwards}@keyframes rip{to{transform:scale(6);opacity:0}}
+.in{animation:in .4s ease both}.back{animation-name:back}@keyframes in{from{opacity:0;transform:translateX(40px)}}@keyframes back{from{opacity:0;transform:translateX(-40px)}}
+#intro{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-content:center;justify-items:center;animation:out .5s 2.2s forwards}@keyframes out{to{opacity:0;visibility:hidden}}
+.sun{width:90px;height:90px;border-radius:50%;background:radial-gradient(#fff3c4,var(--gold) 55%,#ff8a3d);box-shadow:0 0 50px var(--gold);animation:rise 1.2s ease both}@keyframes rise{from{transform:translateY(60px) scale(.3);opacity:0}}
+.logo{font:700 46px Cinzel,serif;letter-spacing:10px;margin-top:20px}.logo b{display:inline-block;animation:in .5s both}
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rings button{padding:14px}svg{width:110px;display:block;margin:auto}circle{fill:none;stroke-width:9}
+.arc{stroke:var(--xp);stroke-linecap:round;animation:fill 1.2s ease both}@keyframes fill{from{stroke-dasharray:0 100}}.full .arc{stroke:var(--gold);filter:drop-shadow(0 0 6px var(--gold))}
+.days{display:flex;gap:5px;margin-top:10px}.days button{flex:1;padding:4px;font-size:12px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+.done{opacity:.75;border-color:var(--ok)}.pop{animation:pop .5s ease}@keyframes pop{from{transform:translateY(-30px) scale(1.06);opacity:0}}.leave{transition:.3s;transform:translateX(100%);opacity:0}
+.big{font:700 30px Cinzel,serif}.coin{font-size:28px;color:var(--gold);font-weight:600}.av{border-radius:12px;font-size:20px}
+#pop{position:fixed;inset:0;background:#000b;z-index:20;display:grid;place-items:center;padding:16px}#pop:empty{display:none}#pop>div{width:100%;max-width:440px;max-height:85vh;overflow:auto;animation:pop .35s}
+.ch{display:flex;align-items:end;gap:3px;height:90px}.ch i{flex:1;background:var(--xp);border-radius:4px 4px 0 0;animation:grow .8s}@keyframes grow{from{height:0}}
+select,textarea{font:inherit;color:var(--tx);background:#282B4C;border:1px solid var(--line);border-radius:10px;width:100%;margin-top:6px;padding:8px}
+.rk{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;text-align:center}.rk div{border-radius:12px;padding:8px 0;border:1px solid var(--line);font-size:12px}.rk b{display:block;font-size:20px}
+.g button{aspect-ratio:1;min-height:0;padding:0;font-size:10px;border-radius:5px}
+#toast{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:35;max-width:450px;margin:auto;pointer-events:none}
+#toast div{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:12px;margin-bottom:8px;box-shadow:0 0 24px #ffc85766;animation:drop .5s ease,out .5s 4s forwards}@keyframes drop{from{transform:translateY(-120%) scale(.8);opacity:0}}
+.conf{position:fixed;top:-10px;width:8px;height:12px;z-index:34;pointer-events:none;animation:fall 1.8s ease-in forwards}@keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}#toast div{animation:out .5s 4s forwards!important;animation-delay:4s!important}}
+</style></head><body><div id="intro" aria-label="Solar"><div class="sun"></div><div class="logo"><b style="animation-delay:0.5s">S</b><b style="animation-delay:0.62s">O</b><b style="animation-delay:0.74s">L</b><b style="animation-delay:0.86s">A</b><b style="animation-delay:0.98s">R</b></div></div><main id="app"></main><div id="pop"></div><div id="toast" role="status"></div><nav id="nav"></nav>
+<script>
+const KEY='ros',iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=k=>new Date(k+'T12:00'),add=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return iso(d)},sun=k=>add(k,-dt(k).getDay()),TD=()=>iso(new Date());
+const fmt=(k,o={day:'numeric',month:'short'})=>dt(k).toLocaleDateString('en-GB',o),esc=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const boss=(n,e,hours,steps,sugar,junk,coins,xp)=>({n,e,hours,steps,sugar,junk,workout:0,coins,xp});
+const aw=(n,m,t)=>({n,m,t:t.split(',').join('\n')});
+const rec=(g,n,t,k,a=0)=>({g,n,t,k,a});
+const DEF={days:{},shop:[],spent:[],name:'',
+tasks:[['sugar','🍬 No sugar',20],['soda','🥤 No soda',20],['junk','🍟 No junk food',20],['protein','🍗 120 g protein',20],['fibre','🥦 25 g fibre',20],['workout','💪 Workout',50]].map(([id,n,xp])=>({id,n,xp})),
+rate:{study:50,lec:50,steps:25},
+bosses:[boss('Lazy Goblin','👺',15,30000,5,5,100,200),boss('Captain Excuse','🥸',20,40000,5,5,150,300),boss('Phone Master','📱',25,50000,5,5,200,500),boss('Lord Procrastination','🦥',30,60000,6,6,300,500),boss('Burnout Blast','👹',35,70000,7,7,500,1000)],
+dragon:{n:'Dragon',e:'🐉',hours:100,steps:200000,sugar:25,junk:25,workout:16,coins:1000,xp:3000},
+aw:[aw('Steps','steps','10000 First Journey,25000 Trail Walker,50000 Step Soldier,100000 Road Wanderer,200000 Path Explorer,500000 Half-Million Hero,1000000 World Walker,3000000 Lord of the Journey'),aw('Workouts','workout','1 Engine Ignited,5 Rookie Trainer,10 Momentum Builder,20 Fitness Recruit,30 Iron Disciple,50 Consistency Beast,100 Spartan,300 Fitness Immortal'),aw('Study hours','hours','10 Book Opener,25 Note Maker,50 Knowledge Seed,100 Scholar Recruit,300 Wisdom Seeker,500 Focus Master,1000 Grand Scholar,1500 The Unbreakable Scholar'),aw('No sugar','sugar','3 Sugar Assassin,7 Candy Crusher,14 Sweetness Slayer,30 Sugar Warrior,90 Sweet Escape Artist,180 Dragon of Discipline,365 Sugarless King'),aw('No junk','junk','3 Three days,7 One week,14 Two weeks,30 One month,90 Three months,365 One year')],
+recs:[rec('Step records','🚶 Most steps in one day','day','steps'),rec('Step records','🚶 Most steps in one week','week','steps'),rec('Step records','🚶 Most steps in one month','month','steps'),rec('Step records','📈 Highest monthly daily average','avg','steps'),...[['100k',1e5],['500k',5e5],['1 million',1e6]].map(([n,a])=>rec('Step records','⚡ Fastest '+n+' steps','fast','steps',a)),rec('Step records','🔥 Longest 10k-step streak','streak','steps',1e4),rec('Step records','🔥 Most days in a row above 8k','streak','steps',8001),rec('Fitness records','💪 Most workouts in one week','week','workout'),rec('Fitness records','💪 Most workouts in one month','month','workout'),rec('Fitness records','⚡ Fastest 25 workouts','fast','workout',25),rec('Fitness records','⚡ Fastest 50 workouts','fast','workout',50),rec('Fitness records','🔥 Longest workout streak','streak','workout',1),rec('XP records','⚡ Most XP in one day','day','xp'),rec('XP records','⚡ Most XP in one week','week','xp'),rec('XP records','⚡ Most XP in one month','month','xp')]};
+let S=structuredClone(DEF),load={};try{load=JSON.parse(localStorage.getItem(KEY))||{};Object.assign(S,load)}catch(e){}
+const T={2:'The Beginning',3:'Spark Ignited',5:'Explorer',7:'Goal Chaser',10:'Archer',12:'Rising Star',16:'Habit Machine',20:'Streak Keeper',25:'Academic Warrior',30:'Thinker',40:'Elite Warrior',50:'Master',60:'Discipline General',70:'Grand Champion',80:'Living Legend',90:'Transcendent One',97:'Dragon Slayer',100:'The Legend'};
+const RW=[50,100,150,200,250,300,400,500,600,700,800,1000],at=l=>Math.round(200000*Math.pow((l-1)/99,1.5));
+let tab='Home',day=TD(),anim='in',moved='',open=0,sec='Tasks',qv='Kill';
+const v=(d,k)=>+(d&&d[k])||0;
+const dxp=d=>Math.floor(v(d,'lec')/2)*S.rate.lec+v(d,'study')*S.rate.study+Math.floor(v(d,'steps')/5000)*S.rate.steps+S.tasks.reduce((a,t)=>a+(d[t.id]?+(d['x_'+t.id]??t.xp):0),0);
+const get=(d,k)=>k==='xp'?dxp(d):k==='hours'?v(d,'study')+v(d,'lec'):v(d,k);
+const sum=(a,k)=>a.reduce((x,d)=>x+get(d,k),0);
+const group=f=>Object.keys(S.days).sort().reduce((o,k)=>((o[f(k)]=o[f(k)]||[]).push(S.days[k]),o),{});
+const needs=(b,w)=>[['Study hours','hours'],['Steps','steps'],['No sugar days','sugar'],['No junk days','junk'],['Workouts','workout']].filter(r=>+b[r[1]]>0).map(([n,k])=>[n,sum(w,k),+b[k]]);
+const pct=n=>n.length?Math.floor(100*n.reduce((a,r)=>a+Math.min(1,r[1]/r[2]),0)/n.length):0;
+function calc(){
+const ev=Object.keys(S.days).map(k=>[k,dxp(S.days[k])]),all=Object.values(S.days),weeks=group(sun),kills=[];let coins=sum(all,'xp')/10;
+for(const w in weeks){if(w>=sun(TD()))continue;let top=-1;S.bosses.forEach((b,i)=>{if(pct(needs(b,weeks[w]))>=100)top=i});
+for(let i=0;i<=top;i++){const b=S.bosses[i];kills.push({i,w,d:add(w,6)});coins+=+b.coins;ev.push([add(w,6),+b.xp])}}
+const months=group(k=>k.slice(0,7));
+for(const m in months){if(m<TD().slice(0,7)&&pct(needs(S.dragon,months[m]))>=100){const[y,n]=m.split('-'),d=iso(new Date(y,n,0));kills.push({i:'d',w:m,d});coins+=+S.dragon.coins;ev.push([d,+S.dragon.xp])}}
+ev.sort((a,b)=>a[0]<b[0]?-1:1);let xp=0,lv=1;const got={1:ev[0]&&ev[0][0]};
+ev.forEach(([d,x])=>{xp+=x;while(lv<100&&xp>=at(lv+1))got[++lv]=d});
+S.aw.forEach(c=>items(c).forEach(([n],i)=>{if(sum(all,c.m)>=n)coins+=RW[Math.min(i,11)]}));
+for(let l=2;l<=lv;l++)if(T[l])coins+=100;
+return{all,kills,xp,lv,got,coins:coins-S.spent.reduce((a,x)=>a+x.p,0)}}
+const items=c=>c.t.split('\n').map(x=>{const m=x.trim().match(/^(\d+)\s+(.+)/);return m&&[+m[1],m[2]]}).filter(Boolean).sort((a,b)=>a[0]-b[0]);
+function record(r){const keys=Object.keys(S.days).sort(),val=k=>get(S.days[k],r.k),n=x=>x?x.toLocaleString('en-IN'):'—';
+if(r.t==='day')return n(Math.max(0,...keys.map(val)));
+if(r.t==='week'||r.t==='month')return n(Math.max(0,...Object.values(group(r.t==='week'?sun:k=>k.slice(0,7))).map(a=>sum(a,r.k))));
+if(r.t==='avg')return n(Math.max(0,...Object.values(group(k=>k.slice(0,7))).map(a=>Math.round(sum(a,r.k)/a.length))));
+if(r.t==='streak'){let run=0,best=0,p='';keys.forEach(k=>{if(val(k)<r.a)return;run=p===add(k,-1)?run+1:1;p=k;best=Math.max(best,run)});return best?best+' days':'—'}
+let i=0,t=0,best=0;keys.forEach(k=>{t+=val(k);while(t>=r.a){const len=Math.round((dt(k)-dt(keys[i]))/864e5)+1;if(!best||len<best)best=len;t-=val(keys[i++])}});return best?best+' days':'—'}
+const bar=(p,c)=>`<div class="bar"><i style="width:${Math.min(100,p)}%;${c?'background:'+c:''}"></i></div>`;
+const btn=(a,k,label,on,extra='')=>`<button class="${on?'on':''}" data-a="${a}" data-k="${k}" ${extra}>${label}</button>`;
+const inp=(path,val,label,type='text')=>`<label class="m">${label}<input type="${type}" data-f="${path}" value="${esc(val)}"></label>`;
+const chart=(k,label)=>{const a=[...Array(14)].map((_,i)=>get(S.days[add(TD(),i-13)]||{},k)),m=Math.max(1,...a);return`<div class="c"><div class="m">${label}, last 14 days</div><div class="ch">${a.map(x=>`<i style="height:${x/m*100}%" title="${x}"></i>`).join('')}</div></div>`};
+const year=()=>TD().slice(0,4);
+const count=(s,i,y)=>s.kills.filter(k=>k.i===i&&k.d.startsWith(y)).length;
+function home(s){
+const d=S.days[day]||{},w=sun(day);
+const card=t=>`<div class="c r ${d[t.id]?'done':''} ${moved===t.id?'pop':''}"><span>${esc(t.n)}<div class="m">${d['x_'+t.id]??t.xp} XP</div></span>${btn('tog',t.id,d[t.id]?'✓ Done':'Done',d[t.id])}</div>`;
+const list=S.tasks.filter(t=>!t.off||d[t.id]),todo=list.filter(t=>!d[t.id]),done=list.filter(t=>d[t.id]);
+return`<div class="r"><div><div class="big">${fmt(day,{weekday:'long'})}</div><div>${fmt(day,{day:'numeric',month:'long',year:'numeric'})}</div></div>${btn('tab','Profile','👤',0,'aria-label="Profile" style="font-size:24px"')}</div>
+<div class="days">${btn('week',-7,'‹',0,'aria-label="Previous week"')}${[0,1,2,3,4,5,6].map(i=>{const k=add(w,i);return btn('day',k,fmt(k,{weekday:'narrow'})+'<br>'+dt(k).getDate(),k===day,k>TD()?'disabled':'')}).join('')}${btn('week',7,'›',0,'aria-label="Next week"'+(add(w,7)>TD()?' disabled':''))}</div>
+<div class="c"><div class="r"><h1>Level ${s.lv}</h1><span class="coin">🪙 ${Math.floor(s.coins)}</span></div>${bar(s.lv<100?100*(s.xp-at(s.lv))/(at(s.lv+1)-at(s.lv)):100)}<div class="r m"><span>${s.xp} XP</span><span>${dxp(d)} XP this day</span></div></div>
+<h2>To do</h2>${[['study','📖 Study hours',1],['lec','🎓 Lecture hours',1],['steps','👟 Steps',1000]].map(([k,n,st])=>`<div class="c r"><span>${n}</span><span class="r">${btn('num',k,'−',0,`data-v="-${st}" aria-label="Less ${n}"`)}<b>${v(d,k)}</b>${btn('num',k,'+',0,`data-v="${st}" aria-label="More ${n}"`)}</span></div>`).join('')}${todo.map(card).join('')}
+<h2>Completed (${done.length})</h2>${done.map(card).join('')||'<div class="m">Nothing ticked yet.</div>'}`}
+const qhead=()=>`<div class="r"><h1>Quests</h1><span>${btn('qv','Kill','⚔️ Kills',qv==='Kill')} ${btn('qv','Hall','🏛️ Hall of fame',qv==='Hall')}</span></div>`;
+const hall=()=>`${[...new Set(S.recs.map(r=>r.g))].map(g=>`<div class="c"><b class="gold">${esc(g)}</b>${S.recs.filter(r=>r.g===g).map(r=>`<div class="r"><span class="m">${esc(r.n)}</span><b>${record(r)}</b></div>`).join('')}</div>`).join('')}`;
+function quests(s){
+if(qv==='Hall')return qhead()+hall();
+const w=Object.values(group(sun)[sun(TD())]?{a:group(sun)[sun(TD())]}:{})[0]||[],m=group(k=>k.slice(0,7))[TD().slice(0,7)]||[];
+const row=(b,i,a)=>{const p=pct(needs(b,a));return`<div class="c"><button data-a="mon" data-k="${i}" style="width:100%;text-align:left"><div class="r"><b>${b.e} ${i==='d'?'':'Level '+(i+1)+' · '}${esc(b.n)}</b><span class="coin">⚔ ${count(s,i,year())}</span></div>${bar(p,'var(--boss)')}<div class="m">${p}% done</div></button></div>`};
+const by={};s.kills.forEach(k=>{if(k.i!=='d'&&k.d.startsWith(year()))by[k.w]=(by[k.w]||0)+1});
+const past=Object.keys(group(sun)).filter(k=>k<sun(TD())&&add(k,6).startsWith(year())).reverse();
+return`${qhead()}<h2>Weekly monsters</h2><div class="m">${fmt(sun(TD()))} to ${fmt(add(sun(TD()),6))}. Kills are counted after Saturday night.</div>${S.bosses.map((b,i)=>row(b,i,w)).join('')}<h2>Monthly challenge</h2>${row(S.dragon,'d',m)}<h2>Week history</h2>${past.map(k=>`<div class="c r"><span>Week of ${fmt(k)}</span><span>${by[k]||0} kills · ${by[k]>=S.bosses.length?'🏆 Perfect':by[k]?'Good':'💀 Worst'}</span></div>`).join('')||'<div class="m">Your first finished week will appear here.</div>'}`}
+function awards(s){
+return`<h1>Awards</h1><div class="rings">${S.aw.map((c,i)=>{const l=items(c),g=l.filter(a=>sum(s.all,c.m)>=a[0]).length,p=l.length?100*g/l.length:0;return`<button class="${p>=100?'full':''} ${open===i?'on':''}" data-a="ring" data-k="${i}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" stroke="#31345A"/>${p?`<circle class="arc" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 50 50)"/>`:''}<text x="50" y="56" text-anchor="middle" fill="#F4F4FF" font-size="18">${g}/${l.length}</text></svg>${esc(c.n)}</button>`}).join('')}</div>
+${S.aw[open]?items(S.aw[open]).map(([n,t])=>{const x=sum(s.all,S.aw[open].m);return`<div class="c in"><div class="r"><b>${x>=n?'🏆':'🔒'} ${esc(t)}</b><span class="m">${Math.min(x,n)} / ${n}</span></div>${bar(100*x/n)}</div>`}).join(''):''}
+<h2>Statistics</h2>${chart('xp','XP')}${chart('steps','Steps')}${chart('hours','Study hours')}<p>${btn('set','Awards','✏️ Edit rings')}</p>`}
+function shop(s){return`<div class="r"><h1>Shop</h1><span class="coin">🪙 ${Math.floor(s.coins)}</span></div>${S.shop.map((r,i)=>`<div class="c r"><span>${esc(r.n)}</span><span>${btn('buy',i,'Buy · '+r.p,0,s.coins<r.p?'disabled':'')} ${btn('rm','shop.'+i,'✕',0,'aria-label="Remove"')}</span></div>`).join('')}<div class="c"><input id="rn" placeholder="Reward name"><input id="rp" type="number" placeholder="Price in coins"><p>${btn('new','shop','Add reward',1)}</p></div><h2>Bought</h2>${S.spent.map(r=>`<div class="m">${esc(r.n)}, ${r.p} coins</div>`).join('')}`}
+function profile(s){
+const ranks=[['💎','Diamond',500,1e9],['🥇','Gold',300,500],['🥈','Silver',200,300],['🥉','Bronze',100,200],['⭕','Zero',0,100]];
+const years=[...new Set([year(),...s.kills.map(k=>k.d.slice(0,4))])].sort().reverse();
+return`<div class="r"><h1>👤 ${esc(S.name)}</h1>${btn('set','Tasks','⚙️ Settings')}</div><div class="c r"><span>Level ${s.lv} · ${s.xp} XP</span><span class="coin">🪙 ${Math.floor(s.coins)}</span></div>
+<h2>Daily ranks</h2><div class="rk">${ranks.map(([e,n,a,b])=>`<div><b>${e}</b>${n}<b>${s.all.filter(d=>dxp(d)>=a&&dxp(d)<b).length}</b></div>`).join('')}</div>
+<h2>Road to 100</h2><div class="m">Tap a level to see its story.</div><div class="g">${[...Array(100)].map((_,i)=>btn('lvl',i+1,i+1,i<s.lv)).join('')}</div>
+<h2>Monster kills by year</h2>${years.map(y=>`<div class="c"><b>${y}</b>${[...S.bosses.map((b,i)=>[b,i]),[S.dragon,'d']].map(([b,i])=>`<div class="r m"><span>${b.e} ${esc(b.n)}</span><span>${count(s,i,y)}</span></div>`).join('')}</div>`).join('')}`}
+const sel=(path,val,opts)=>`<select data-f="${path}" aria-label="Type">${opts.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select>`;
+function settings(){
+const metrics=['steps','workout','hours','xp',...S.tasks.map(t=>t.id).filter(x=>x!=='workout')];
+const mon=(b,p)=>`<div class="c">${inp(p+'.n',b.n,'Name')}${inp(p+'.e',b.e,'Emoji')}${[['hours','Study hours'],['steps','Steps'],['sugar','No sugar days'],['junk','No junk days'],['workout','Workouts'],['coins','Coin reward'],['xp','XP reward']].map(([k,l])=>inp(p+'.'+k,b[k],l,'number')).join('')}${p==='dragon'?'':btn('rm','bosses.'+p.split('.')[1],'Remove')}</div>`;
+let h=`<div class="r"><h1>Edit ops</h1>${btn('tab','Profile','Close')}</div><div class="days">${['Tasks','Monsters','Awards','Records','Profile'].map(x=>btn('set',x,x,x===sec)).join('')}</div>`;
+if(sec==='Tasks')h+=S.tasks.map((t,i)=>`<div class="c">${inp('tasks.'+i+'.n',t.n,'Task')}${inp('tasks.'+i+'.xp',t.xp,'XP','number')}<p>${btn('hide',i,t.off?'+ Restore':'− Remove')}</p></div>`).join('')+`<div class="c"><input id="rn" placeholder="New task name"><input id="rp" type="number" placeholder="XP for it"><p>${btn('new','tasks','+ Add task',1)}</p></div><div class="c">${inp('rate.study',S.rate.study,'XP per study hour','number')}${inp('rate.lec',S.rate.lec,'XP per 2 lecture hours','number')}${inp('rate.steps',S.rate.steps,'XP per 5,000 steps','number')}</div>`;
+if(sec==='Monsters')h+=S.bosses.map((b,i)=>mon(b,'bosses.'+i)).join('')+btn('new','bosses','+ Add weekly monster',1)+'<h2>Monthly</h2>'+mon(S.dragon,'dragon');
+if(sec==='Awards')h+=S.aw.map((c,i)=>`<div class="c">${inp('aw.'+i+'.n',c.n,'Ring name')}${sel('aw.'+i+'.m',c.m,metrics)}<textarea rows="6" data-f="aw.${i}.t" aria-label="Badges, one per line: target then name">${esc(c.t)}</textarea>${btn('rm','aw.'+i,'− Remove ring')}</div>`).join('')+btn('new','aw','+ Add ring',1);
+if(sec==='Records')h+='<p class="m">Type: day, week, month, average, fastest to a target, or streak at a daily minimum.</p>'+S.recs.map((r,i)=>`<div class="c">${inp('recs.'+i+'.g',r.g,'Side heading')}${inp('recs.'+i+'.n',r.n,'Record name')}${sel('recs.'+i+'.t',r.t,['day','week','month','avg','fast','streak'])}${sel('recs.'+i+'.k',r.k,metrics)}${inp('recs.'+i+'.a',r.a,'Target or minimum','number')}${btn('rm','recs.'+i,'− Remove')}</div>`).join('')+btn('new','recs','+ Add record',1);
+if(sec==='Profile')h+=`<div class="c">${inp('name',S.name,'Your name')}</div><div class="c"><textarea id="bk" rows="5" aria-label="Backup">${esc(JSON.stringify(S))}</textarea>${btn('imp','','Restore from this text')}</div>`;
+return h}
+function confetti(n){for(let i=0;i<n;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360},90%,62%);animation-delay:${Math.random()*.5}s`;document.body.append(c);setTimeout(()=>c.remove(),2500)}}
+let queue=[],busy=false;
+function next(){const m=queue.shift();if(!m){busy=false;return}busy=true;const t=document.createElement('div');t.innerHTML=m;toast.append(t);confetti(40);navigator.vibrate&&navigator.vibrate(60);setTimeout(next,900);setTimeout(()=>t.remove(),4600)}
+function celebrate(s){const f=[];
+for(let l=2;l<=s.lv;l++)f.push(['lv:'+l,`⭐ <b>Level ${l} reached!</b><br>${T[l]||'Keep going'}`]);
+S.aw.forEach(c=>items(c).forEach(([n,t])=>{if(sum(s.all,c.m)>=n)f.push(['aw:'+c.n+':'+n,`🏆 <b>Award unlocked</b><br>${esc(t)}`])}));
+const met=(b,i,key,a)=>{if(a&&pct(needs(b,a))>=100)f.push(['met:'+key+':'+i,`${b.e} <b>${esc(b.n)} defeated!</b><br>Counted when the ${i==='d'?'month':'week'} ends`])};
+S.bosses.forEach((b,i)=>met(b,i,sun(TD()),group(sun)[sun(TD())]));met(S.dragon,'d',TD().slice(0,7),group(k=>k.slice(0,7))[TD().slice(0,7)]);
+s.kills.forEach(k=>{const b=k.i==='d'?S.dragon:S.bosses[k.i];f.push(['kill:'+k.w+':'+k.i,`⚔️ <b>Kill counted</b><br>${b.e} ${esc(b.n)}, +${b.coins} coins`])});
+const first=!S.seen,seen=new Set(S.seen||[]),fresh=f.filter(x=>!seen.has(x[0]));if(!first&&!fresh.length)return;
+S.seen=[...seen,...fresh.map(x=>x[0])];save();if(first)return;
+queue.push(...fresh.slice(0,5).map(x=>x[1]));if(fresh.length>5)queue.push(`🎉 <b>${fresh.length-5} more unlocked</b>`);if(!busy)next()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function render(){
+if(!S.name){nav.hidden=true;app.innerHTML='<div class="c in" style="margin-top:30vh"><h1>Welcome to Solar</h1><input id="nm" maxlength="24" placeholder="Your name" aria-label="Your name"><p><button class="on" data-a="name">Start</button></p></div>';return}
+nav.hidden=false;const s=calc(),y=scrollY;app.innerHTML=({Home:home,Quests:quests,Awards:awards,Shop:shop,Profile:profile,Settings:settings})[tab](s);app.className=anim;anim='';moved='';scrollTo(0,y);
+celebrate(s);
+nav.innerHTML=['Home','Quests','Awards','Shop','Profile'].map(t=>btn('tab',t,t,t===tab)).join('')}
+const show=h=>pop.innerHTML=h?`<div class="c">${h}<p><button data-a="close">Close</button></p></div>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k}=b.dataset;
+if(a==='close'){show('');return}
+if(a==='mon'){const s=calc(),i=k==='d'?k:+k,m=i==='d'?S.dragon:S.bosses[i],now=i==='d'?group(x=>x.slice(0,7))[TD().slice(0,7)]:group(sun)[sun(TD())],ks=s.kills.filter(x=>x.i===i&&x.d.startsWith(year()));
+show(`<h1>${m.e} ${esc(m.n)}</h1>${needs(m,now||[]).map(r=>`<div class="r"><span>${r[0]}</span><span>${r[1]} / ${r[2]}</span></div>${bar(100*r[1]/r[2])}`).join('')}<p class="gold">Reward: ${m.coins} coins, ${m.xp} XP</p><b>Killed ${ks.length} times in ${year()}</b>${ks.map(x=>`<div class="m">${i==='d'?fmt(x.d,{month:'long'}):'Week of '+fmt(x.w)}</div>`).join('')}`);return}
+if(a==='lvl'){const s=calc(),l=+k,from=s.got[l];if(l>s.lv||!from){show(`<h1>Level ${l}</h1><p>Needs ${at(l)} XP.</p>`);return}
+const to=s.got[l+1],end=to||TD(),ds=Object.keys(S.days).filter(x=>x>=from&&x<=end).map(x=>S.days[x]);
+show(`<h1>Level ${l}</h1><p>${T[l]||''}</p><p>${fmt(from)} to ${to?fmt(to):'now'}: ${Math.round((dt(end)-dt(from))/864e5)+1} days</p><p>Study ${sum(ds,'hours')} h<br>Steps ${sum(ds,'steps')}<br>Workouts ${sum(ds,'workout')}<br>XP logged ${sum(ds,'xp')}</p>`);return}
+if(a==='tog'){const d=S.days[day]=S.days[day]||{},t=S.tasks.find(t=>t.id===k),go=()=>{d[k]=d[k]?0:1;if(d[k])d['x_'+k]=t.xp;else delete d['x_'+k];moved=k;if(d[k])confetti(14);save();render()};const c=b.closest('.c');if(c.classList.contains('leave'))return;c.classList.add('leave');setTimeout(go,300);return}
+if((a==='rm'||a==='buy')&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again';return}
+if(a==='rm'){const[x,i]=k.split('.');S[x].splice(i,1)}
+if(a==='buy'){const r=S.shop[k];if(calc().coins<r.p)return;S.spent.push({...r});show(`<h1 class="gold">−${r.p} coins</h1><p>Enjoy your ${esc(r.n)}.</p>`)}
+if(a==='tab'){const t=['Home','Quests','Awards','Shop','Profile','Settings'];anim=t.indexOf(k)>t.indexOf(tab)?'in':'in back';tab=k;scrollTo(0,0)}
+if(a==='set'){sec=k;if(tab!=='Settings'){tab='Settings';anim='in';scrollTo(0,0)}}
+if(a==='name'){if(!nm.value.trim())return;S.name=nm.value.trim()}
+if(a==='day')day=k;
+if(a==='week'){day=add(day,+k);if(day>TD())day=TD();anim=+k>0?'in':'in back'}
+if(a==='num'){const d=S.days[day]=S.days[day]||{};d[k]=Math.max(0,Math.min(k==='steps'?100000:24,v(d,k)+ +b.dataset.v))}
+if(a==='qv'){anim=k==='Hall'?'in':'in back';qv=k}
+if(a==='ring')open=+k;
+if(a==='hide')S.tasks[k].off=!S.tasks[k].off;
+if(a==='new'){if(k==='shop'||k==='tasks'){const n=rn.value.trim(),p=+rp.value;if(!n||!(p>0))return;S[k].push(k==='shop'?{n,p}:{id:'t'+Date.now(),n,xp:p})}
+if(k==='bosses')S.bosses.push(boss('New monster','👾',10,20000,3,3,50,100));
+if(k==='aw')S.aw.push(aw('New ring','steps','10000 First badge'));
+if(k==='recs')S.recs.push(rec('My records','New record','day','steps'))}
+if(a==='imp'){try{const o=JSON.parse(bk.value);if(!o.days||!o.shop||!o.spent)throw 0;S=Object.assign(structuredClone(DEF),o)}catch(e){show('That text is not a valid backup.');return}}
+save();render()});
+document.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;const p=f.split('.'),last=p.pop(),o=p.reduce((o,k)=>o[k],S);o[last]=e.target.type==='number'?Math.max(0,+e.target.value):e.target.value;if(f==='name'&&!S.name.trim())S.name='Scholar';save()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))return;const r=document.createElement('i');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);setTimeout(()=>r.remove(),500)});
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+</script></body></html>
